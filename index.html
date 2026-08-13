@@ -1,0 +1,1732 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>BubbleCode Studio — Hope Tambeyi</title>
+    <meta name="description" content="BubbleCode Studio is a solo-developer creative technology studio building polished websites, apps and interactive products with a strong eye for interface design, motion and useful details.">
+    <meta name="keywords" content="BubbleCode, Studio, Hope Tambeyi, Web Development, UI/UX, Creative Code, Zimbabwe, Harare">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Hope Tambeyi">
+    <link rel="canonical" href="https://bubblecode.studio">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="BubbleCode Studio — Hope Tambeyi">
+    <meta property="og:description" content="Independent digital studio building polished websites, apps and interactive products.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bubblecode.studio">
+    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/en/thumb/2/2b/Ellie_%28The_Last_of_Us%29.png/220px-Ellie_%28The_Last_of_Us%29.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="BubbleCode Studio — Hope Tambeyi">
+    <meta name="twitter:description" content="Independent digital studio building polished websites, apps and interactive products.">
+    <meta name="twitter:image" content="https://upload.wikimedia.org/wikipedia/en/thumb/2/2b/Ellie_%28The_Last_of_Us%29.png/220px-Ellie_%28The_Last_of_Us%29.png">
+
+    <style>
+        :root {
+            --bg: #080a0f;
+            --card: #171a21cc;
+            --line: #ffffff1c;
+            --txt: #f7f8fb;
+            --muted: #a5abb7;
+            --a: #8de0ff;
+            --b: #ad91ff;
+            --glow: rgba(141, 224, 255, 0.25);
+        }
+        * {
+            box-sizing: border-box
+        }
+        html {
+            scroll-behavior: smooth
+        }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--txt);
+            font: 15px Inter, system-ui, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .wrap {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .bg-animation {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, #75dfff22, transparent 40%),
+                radial-gradient(circle at 80% 70%, #a982ff25, transparent 40%),
+                var(--bg);
+            background-size: 200% 200%;
+            animation: bgShift 16s ease-in-out infinite alternate;
+        }
+        @keyframes bgShift {
+            0% {
+                background-position: 0% 0%;
+            }
+            100% {
+                background-position: 100% 100%;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.4s ease, border-color 0.4s ease;
+            will-change: opacity, transform;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal:nth-child(1) {
+            transition-delay: 0.05s;
+        }
+        .reveal:nth-child(2) {
+            transition-delay: 0.10s;
+        }
+        .reveal:nth-child(3) {
+            transition-delay: 0.15s;
+        }
+        .reveal:nth-child(4) {
+            transition-delay: 0.20s;
+        }
+
+        .glass {
+            background: linear-gradient(135deg, #ffffff10, #ffffff03);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(22px);
+            box-shadow: 0 30px 80px #0007;
+            transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+        }
+        .glass:hover {
+            border-color: var(--a);
+            box-shadow: 0 30px 80px #0007, 0 0 30px var(--glow);
+        }
+
+        .profile {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .browser {
+            max-width: 1260px;
+            margin: 22px auto 0;
+            border: 1px solid var(--line);
+            border-radius: 30px;
+            overflow: hidden;
+            background: #101219d9;
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(8px);
+        }
+        .bar {
+            height: 52px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 20px
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #555
+        }
+        .url {
+            margin: auto;
+            width: min(550px, 60%);
+            text-align: center;
+            color: #777d88;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 8px;
+            font-size: 11px;
+            background: #00000030;
+        }
+        nav {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            border-bottom: 1px solid var(--line);
+            position: relative
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800
+        }
+        .logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--a), var(--b));
+            color: #080a0f;
+            font-weight: 900;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover {
+            transform: rotate(-8deg) scale(1.05);
+        }
+        .links {
+            display: flex;
+            gap: 5px
+        }
+        .links a,
+        .menu {
+            padding: 10px 13px;
+            border: 0;
+            background: transparent;
+            color: #aeb3bd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+            position: relative;
+            text-decoration: none;
+        }
+        .links a:hover,
+        .menu:hover {
+            background: #ffffff0d;
+            color: white;
+            transform: translateY(-2px);
+        }
+        .cta {
+            background: #f4f5f7 !important;
+            color: #101319 !important;
+            font-weight: 800
+        }
+        .cta:hover {
+            background: #ffffff !important;
+            box-shadow: 0 0 25px var(--glow);
+        }
+        .menu {
+            display: none;
+            font-size: 22px
+        }
+
+        .hero {
+            padding: 75px 45px 55px;
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 45px;
+            align-items: center
+        }
+        .eyebrow,
+        .kicker {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--a);
+            font-weight: 800
+        }
+        .hero h1 {
+            font-size: clamp(48px, 6vw, 82px);
+            line-height: .94;
+            letter-spacing: -5px;
+            margin: 17px 0
+        }
+        .hero h1 .grad {
+            background: linear-gradient(90deg, #fff, var(--a), var(--b), #fff, var(--a));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textWave 6s ease-in-out infinite;
+        }
+        @keyframes textWave {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .hero p {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.75
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 25px
+        }
+        .btn {
+            display: inline-block;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px 17px;
+            background: #ffffff08;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--a), var(--b));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+        .btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            border-color: var(--a);
+            box-shadow: 0 12px 30px var(--glow);
+        }
+        .btn:hover::before {
+            opacity: 0.15;
+        }
+        .primary {
+            background: #f4f5f7;
+            color: #101319;
+            font-weight: 800
+        }
+        .primary:hover {
+            background: #ffffff;
+            color: #080a0f;
+        }
+        .accent {
+            background: linear-gradient(135deg, var(--a), var(--b));
+            color: #080a0f;
+            border: 0;
+            font-weight: 800
+        }
+        .accent:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 40px var(--glow);
+        }
+
+        .profile {
+            min-height: 390px;
+            border-radius: 28px;
+            padding: 22px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffffff10, #ffffff03);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(22px);
+        }
+        .profile:after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: -60px;
+            top: -50px;
+            background: radial-gradient(circle, var(--a), transparent 65%);
+            opacity: .25;
+            animation: pulseGlow 4s ease-in-out infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% {
+                opacity: 0.15;
+                transform: scale(1);
+            }
+            100% {
+                opacity: 0.35;
+                transform: scale(1.1);
+            }
+        }
+        .meta {
+            display: flex;
+            justify-content: space-between;
+            color: #858b96;
+            font-size: 11px
+        }
+        .online:before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #70e3ae;
+            border-radius: 50%;
+            margin-right: 5px;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.2;
+            }
+        }
+
+        .avatar {
+            width: 105px;
+            height: 105px;
+            border-radius: 30px;
+            margin: 55px auto 18px;
+            display: grid;
+            place-items: center;
+            font-size: 38px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #1d2b38, #33284a);
+            border: 2px solid var(--line);
+            position: relative;
+            z-index: 1;
+            transition: border-color 0.4s, box-shadow 0.4s;
+        }
+        .avatar:hover {
+            border-color: var(--a);
+            box-shadow: 0 0 40px var(--glow);
+        }
+        .avatar .initials {
+            background: linear-gradient(90deg, #8de0ff, #ad91ff, #f4f5f7, #8de0ff);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shiftGradient 4s ease-in-out infinite;
+        }
+        @keyframes shiftGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .profile h2 {
+            font-size: 27px;
+            margin: 0
+        }
+        .role {
+            color: #9298a4;
+            margin-top: 7px
+        }
+        .pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 20px
+        }
+        .pill {
+            font-size: 10px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 7px 10px;
+            color: #c3c7cf;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .pill:hover {
+            border-color: var(--a);
+            color: white;
+            background: #ffffff08;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--glow);
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .head {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            align-items: end;
+            margin-bottom: 27px
+        }
+        .head h2 {
+            font-size: 42px;
+            letter-spacing: -2px;
+            margin: 8px 0
+        }
+        .desc {
+            color: var(--muted);
+            max-width: 570px;
+            line-height: 1.7
+        }
+        .grid {
+            display: grid;
+            gap: 16px
+        }
+        .services {
+            grid-template-columns: repeat(4, 1fr)
+        }
+        .card {
+            padding: 23px;
+            border-radius: 22px;
+            min-height: 205px;
+            background: linear-gradient(135deg, #ffffff10, #ffffff03);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+            cursor: default;
+        }
+        .card:hover {
+            transform: translateY(-12px) scale(1.01);
+            border-color: var(--a);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 40px var(--glow);
+        }
+        .icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 14px;
+            background: #8de0ff12;
+            border: 1px solid #8de0ff22;
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            transition: all 0.4s ease;
+        }
+        .card:hover .icon {
+            background: #8de0ff22;
+            border-color: var(--a);
+            transform: scale(1.1) rotate(-6deg);
+        }
+        .card h3 {
+            margin: 0 0 9px
+        }
+        .card p {
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: 13px
+        }
+
+        .projects {
+            grid-template-columns: repeat(3, 1fr)
+        }
+        .project {
+            border-radius: 23px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffffff10, #ffffff03);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+            display: block;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .project:hover {
+            transform: translateY(-12px) scale(1.01);
+            border-color: var(--b);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(173, 145, 255, 0.2);
+        }
+        .cover {
+            height: 210px;
+            padding: 20px;
+            display: flex;
+            align-items: end;
+            background: linear-gradient(135deg, #172936, #3b2d64);
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        .project:hover .cover {
+            filter: brightness(1.2) saturate(1.1);
+        }
+        .project:nth-child(2) .cover {
+            background: linear-gradient(135deg, #17282c, #24566a)
+        }
+        .project:nth-child(3) .cover {
+            background: linear-gradient(135deg, #21192c, #624478)
+        }
+        .cover:before {
+            content: "";
+            position: absolute;
+            inset: 20px;
+            border: 1px solid #fff2;
+            border-radius: 17px;
+            transition: all 0.4s ease;
+        }
+        .project:hover .cover:before {
+            border-color: var(--a);
+            box-shadow: inset 0 0 30px var(--glow);
+        }
+        .cover strong {
+            font-size: 28px;
+            position: relative
+        }
+        .pbody {
+            padding: 20px
+        }
+        .pbody p {
+            color: var(--muted);
+            line-height: 1.6;
+            font-size: 13px
+        }
+        .tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 14px 0
+        }
+        .tag {
+            font-size: 10px;
+            border: 1px solid var(--line);
+            padding: 6px 8px;
+            border-radius: 15px;
+            color: #bfc4cd;
+            transition: all 0.3s ease;
+        }
+        .tag:hover {
+            border-color: var(--a);
+            color: white;
+            background: #ffffff08;
+        }
+
+        .about {
+            grid-template-columns: .8fr 1.2fr
+        }
+        .box {
+            border-radius: 25px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffffff10, #ffffff03);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+        }
+        .box:hover {
+            border-color: var(--b);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(173, 145, 255, 0.15);
+            transform: translateY(-5px);
+        }
+        .box h3 {
+            font-size: 27px;
+            margin: 9px 0 12px
+        }
+        .box p {
+            color: var(--muted);
+            line-height: 1.8
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            margin-top: 20px
+        }
+        .stat {
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        .stat:hover {
+            border-color: var(--a);
+            background: #ffffff05;
+            transform: translateY(-4px);
+        }
+        .stat b {
+            font-size: 23px;
+            display: block
+        }
+        .stat small {
+            color: #7f8590
+        }
+
+        .contact {
+            border-radius: 28px;
+            padding: 35px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            background: linear-gradient(135deg, #ffffff10, #ffffff03);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+            transition: border-color 0.4s;
+        }
+        .contact:hover {
+            border-color: var(--a);
+        }
+        .contact h2 {
+            font-size: 40px;
+            letter-spacing: -2px;
+            margin: 8px 0
+        }
+        .contact p {
+            color: var(--muted);
+            line-height: 1.7
+        }
+        .contact-list {
+            display: grid;
+            gap: 9px;
+            margin-top: 20px
+        }
+        .contact-item {
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #ffffff05;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .contact-item:hover {
+            border-color: var(--a);
+            background: #ffffff0c;
+            transform: translateX(6px);
+            box-shadow: 0 0 25px var(--glow);
+        }
+        .contact-item small {
+            display: block;
+            color: #7f8590
+        }
+        .contact-item b {
+            font-size: 13px
+        }
+        .field {
+            width: 100%;
+            padding: 14px;
+            border-radius: 13px;
+            border: 1px solid var(--line);
+            background: #0005;
+            color: white;
+            outline: none;
+            margin-bottom: 10px;
+            font: 15px Inter, system-ui, sans-serif;
+            transition: all 0.3s ease;
+        }
+        .field:focus {
+            border-color: var(--a);
+            box-shadow: 0 0 25px var(--glow);
+            background: #0008;
+        }
+        textarea {
+            min-height: 125px;
+            resize: vertical
+        }
+
+        /* --- Project Upload Modal --- */
+        .upload-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
+        .upload-modal.show {
+            display: flex;
+        }
+        .upload-modal .modal-content {
+            max-width: 640px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 36px 32px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #1a1d2e, #11131f);
+            border: 1px solid var(--line);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+        .upload-modal .modal-content .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: #777;
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 10;
+        }
+        .upload-modal .modal-content .close-modal:hover {
+            color: white;
+            transform: rotate(90deg);
+        }
+        .upload-modal .modal-content h2 {
+            font-size: 28px;
+            letter-spacing: -1px;
+            margin-bottom: 6px;
+        }
+        .upload-modal .modal-content .sub {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* Drag & Drop */
+        .drop-zone {
+            border: 2px dashed var(--line);
+            border-radius: 18px;
+            padding: 40px 20px;
+            text-align: center;
+            transition: 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .drop-zone:hover,
+        .drop-zone.dragover {
+            border-color: var(--a);
+            background: rgba(141, 224, 255, 0.05);
+            box-shadow: 0 0 40px var(--glow);
+        }
+        .drop-zone .icon-big {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .drop-zone p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .drop-zone .browse {
+            color: var(--a);
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .drop-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .file-preview {
+            margin-top: 16px;
+            display: none;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 14px;
+            border: 1px solid var(--line);
+        }
+        .file-preview.show {
+            display: flex;
+        }
+        .file-preview .file-icon {
+            font-size: 28px;
+        }
+        .file-preview .file-info {
+            flex: 1;
+        }
+        .file-preview .file-info .name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .file-preview .file-info .size {
+            color: var(--muted);
+            font-size: 12px;
+        }
+        .file-preview .remove-file {
+            background: none;
+            border: none;
+            color: #777;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .file-preview .remove-file:hover {
+            color: #ff6b6b;
+            transform: scale(1.1);
+        }
+
+        .progress-container {
+            display: none;
+            margin-top: 16px;
+        }
+        .progress-container.show {
+            display: block;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--a), var(--b));
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .upload-form .form-group {
+            margin-top: 16px;
+        }
+        .upload-form .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .upload-form .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 13px;
+            border: 1px solid var(--line);
+            background: #0005;
+            color: white;
+            font: 15px Inter, system-ui, sans-serif;
+            outline: none;
+            transition: 0.3s;
+            appearance: none;
+        }
+        .upload-form .form-group select:focus {
+            border-color: var(--a);
+            box-shadow: 0 0 25px var(--glow);
+        }
+        .upload-form .form-group select option {
+            background: #1a1d2e;
+            color: white;
+        }
+
+        .upload-form .btn-submit {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, var(--a), var(--b));
+            color: #080a0f;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .upload-form .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px var(--glow);
+        }
+        .upload-form .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .upload-success {
+            display: none;
+            text-align: center;
+            padding: 30px 0;
+        }
+        .upload-success.show {
+            display: block;
+        }
+        .upload-success .check {
+            font-size: 64px;
+            margin-bottom: 12px;
+        }
+        .upload-success h3 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .upload-success p {
+            color: var(--muted);
+        }
+
+        footer {
+            padding: 28px 0 40px;
+            color: #737985;
+            font-size: 11px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            gap: 15px
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000b;
+            backdrop-filter: blur(9px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 9
+        }
+        .modal.show {
+            display: flex
+        }
+        .modalbox {
+            max-width: 620px;
+            padding: 28px;
+            border-radius: 24px;
+            position: relative;
+            background: linear-gradient(135deg, #ffffff10, #ffffff03);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(22px);
+            animation: modalPop 0.4s ease;
+        }
+        @keyframes modalPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .close {
+            position: absolute;
+            right: 17px;
+            top: 12px;
+            border: 0;
+            background: none;
+            color: #aaa;
+            font-size: 25px;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .close:hover {
+            color: white;
+            transform: rotate(90deg);
+        }
+        .toast {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            background: #f5f6f7;
+            color: #111;
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: none;
+            font-weight: 700;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            z-index: 10;
+        }
+        .toast.show {
+            display: block;
+            animation: slideUp 0.4s ease;
+        }
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sparkle burst */
+        .sparkle-container {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #fff, var(--a), var(--b));
+            border-radius: 50%;
+            animation: sparkleBurst 0.8s ease-out forwards;
+            box-shadow: 0 0 12px rgba(141, 224, 255, 0.6);
+        }
+        @keyframes sparkleBurst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        @media(max-width:900px) {
+            .hero,
+            .about,
+            .contact {
+                grid-template-columns: 1fr
+            }
+            .services {
+                grid-template-columns: 1fr 1fr
+            }
+            .projects {
+                grid-template-columns: 1fr
+            }
+            .links {
+                display: none
+            }
+            .links.open {
+                display: flex;
+                position: absolute;
+                left: 15px;
+                right: 15px;
+                top: 64px;
+                background: #161920;
+                padding: 10px;
+                flex-direction: column;
+                z-index: 5;
+                border-radius: 16px;
+                border: 1px solid var(--line);
+                backdrop-filter: blur(20px);
+            }
+            .menu {
+                display: block
+            }
+            .upload-modal .modal-content {
+                padding: 24px 18px;
+            }
+        }
+        @media(max-width:560px) {
+            .hero {
+                padding: 50px 20px
+            }
+            .hero h1 {
+                letter-spacing: -3px
+            }
+            .services {
+                grid-template-columns: 1fr
+            }
+            .head {
+                display: block
+            }
+            .head h2 {
+                font-size: 34px
+            }
+            .contact,
+            .box {
+                padding: 23px
+            }
+            .stats {
+                grid-template-columns: 1fr
+            }
+            footer {
+                flex-direction: column
+            }
+            .upload-modal .modal-content {
+                padding: 20px 14px;
+            }
+            .drop-zone {
+                padding: 24px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+
+    <div class="browser">
+        <div class="bar">
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+            <div class="url">bubblecode.studio</div>
+        </div>
+
+        <nav>
+            <a class="brand" href="#home">
+                <span class="logo">B</span>BubbleCode Studio
+            </a>
+            <div class="links" id="links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Work</a>
+                <a href="#about">About</a>
+                <a class="cta" href="#" onclick="event.preventDefault();openUploadModal();">Start a Project</a>
+            </div>
+            <button class="menu" onclick="toggleMenu()">☰</button>
+        </nav>
+
+        <section class="hero" id="home">
+            <div class="reveal visible">
+                <div class="eyebrow">Independent digital studio · Harare, Zimbabwe</div>
+                <h1>Bubble Studio Code <span class="grad">beautiful digital experiences.</span></h1>
+                <p>BubbleCode Studio is a solo-developer creative technology studio building polished websites, apps and interactive products with a strong eye for interface design, motion and useful details.</p>
+                <div class="actions">
+                    <a class="btn primary" href="#projects">Explore work ↗</a>
+                    <a class="btn" href="#about">Meet the developer</a>
+                    <a class="btn accent" target="_blank" href="https://wa.me/263786641278">WhatsApp</a>
+                </div>
+            </div>
+            <div class="profile reveal visible">
+                <div class="meta">
+                    <span>BUBBLECODE / 001</span>
+                    <span class="online">Available</span>
+                </div>
+                <div class="avatar">
+                    <span class="initials">HT</span>
+                </div>
+                <h2>Hope Tambeyi</h2>
+                <div class="role">Founder · Solo Developer · Designer</div>
+                <div class="pills">
+                    <span class="pill">Web</span>
+                    <span class="pill">UI/UX</span>
+                    <span class="pill">Apps</span>
+                    <span class="pill">Creative Code</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="services">
+        <div class="wrap">
+            <div class="head reveal">
+                <div>
+                    <div class="kicker">What I build</div>
+                    <h2>Small studio. Big ideas.</h2>
+                </div>
+                <p class="desc">From concept to polished interface, BubbleCode focuses on products that look intentional and feel effortless to use.</p>
+            </div>
+            <div class="grid services">
+                <article class="card reveal"><div class="icon">◈</div><h3>Web Experiences</h3><p>Responsive websites, portfolios, dashboards and product pages with refined interactions.</p></article>
+                <article class="card reveal"><div class="icon">⌘</div><h3>App Interfaces</h3><p>Modern mobile and desktop concepts with clear navigation and reusable components.</p></article>
+                <article class="card reveal"><div class="icon">✦</div><h3>UI / UX Design</h3><p>Visual hierarchy, interaction patterns and design systems shaped around real journeys.</p></article>
+                <article class="card reveal"><div class="icon">⌁</div><h3>Creative Code</h3><p>Animated interfaces, experiments and prototypes where code becomes part of the design.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="wrap">
+            <div class="head reveal">
+                <div>
+                    <div class="kicker">Selected concepts</div>
+                    <h2>Built to be explored.</h2>
+                </div>
+                <p class="desc">A cinematic product shelf inspired by the glassy reference image you provided.</p>
+            </div>
+            <div class="grid projects">
+
+                <article class="project reveal">
+                    <div class="cover"><strong>Velune</strong></div>
+                    <div class="pbody">
+                        <h3>Velune Music</h3>
+                        <p>A rich music and media player concept with dynamic artwork, queues, playlists and discovery.</p>
+                        <div class="tags"><span class="tag">Music</span><span class="tag">Flutter</span><span class="tag">UI</span></div>
+                        <button class="btn" onclick="openM('Velune','A cinematic music-player concept created for the BubbleCode product family.')">View concept →</button>
+                    </div>
+                </article>
+
+                <!-- Studio OS → links to TutuView -->
+                <a class="project reveal" href="tutuview.html" target="_blank">
+                    <div class="cover"><strong>Studio OS</strong></div>
+                    <div class="pbody">
+                        <h3>Studio OS → TutuView</h3>
+                        <p>Explore the new TutuView app – a pocket ballet studio built with React Native and AI.</p>
+                        <div class="tags"><span class="tag">Ballet</span><span class="tag">React Native</span><span class="tag">AI</span></div>
+                        <span class="btn" style="pointer-events:none;">Launch App 🩰</span>
+                    </div>
+                </a>
+
+                <!-- Orbit → links to Orbit Web page -->
+                <a class="project reveal" href="orbit.html" target="_blank">
+                    <div class="cover"><strong>Orbit</strong></div>
+                    <div class="pbody">
+                        <h3>Orbit Web</h3>
+                        <p>An immersive, motion-driven storytelling experience with a warm peach palette and cosmic flow.</p>
+                        <div class="tags"><span class="tag">Web</span><span class="tag">Motion</span><span class="tag">Immersion</span></div>
+                        <span class="btn" style="pointer-events:none;">Explore Orbit ✦</span>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="wrap">
+            <div class="grid about">
+                <div class="box reveal">
+                    <div class="kicker">The developer</div>
+                    <h3>Hope Tambeyi</h3>
+                    <p>Hope is the solo developer behind BubbleCode Studio — a young builder who enjoys turning rough ideas into interfaces that feel surprisingly polished.</p>
+                    <p>The approach is simple: experiment, learn, prototype, refine. Every project is an opportunity to make something useful, expressive and memorable.</p>
+                    <div class="stats">
+                        <div class="stat"><b>01</b><small>Solo developer</small></div>
+                        <div class="stat"><b>∞</b><small>Ideas to explore</small></div>
+                        <div class="stat"><b>ZW</b><small>Harare based</small></div>
+                    </div>
+                </div>
+                <div class="box reveal">
+                    <div class="kicker">BubbleCode philosophy</div>
+                    <h3>Code is the engine. Design is the personality.</h3>
+                    <p>BubbleCode Studio sits at the intersection of software and visual design. The goal is not to add effects just because they look cool — it is to use typography, motion, spacing, color and interaction to make products, apps easier and more enjoyable to understand.</p>
+                    <p>Clean structure underneath. Expressive details on top. Enough curiosity to keep pushing an idea further.</p>
+                    <div class="actions">
+                        <button class="btn accent" onclick="openM('About BubbleCode Studio','BubbleCode Studio is an independent creative technology studio developed by Hope Tambeyi in Harare, Zimbabwe.')">Studio story</button>
+                        <a class="btn" href="#contact">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="wrap">
+            <div class="contact reveal">
+                <div>
+                    <div class="kicker">Let's build something</div>
+                    <h2>Have an idea?<br><span class="grad" style="background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;">Bubble it up.</span></h2>
+                    <p>Tell BubbleCode what you want to build. Or use the <strong>"Start a Project"</strong> button above to upload your project files directly.</p>
+                    <div class="contact-list">
+                        <a class="contact-item" target="_blank" href="https://wa.me/263786641278">◉ <small>WhatsApp</small><b>+263 078 664 1278</b></a>
+                        <a class="contact-item" href="mailto:tambeyihope@gmail.com">✉ <small>Email</small><b>tambeyihope@gmail.com</b></a>
+                        <div class="contact-item">⌖ <small>Studio</small><b>Herbert Chitepo Avenue, Harare, Zimbabwe</b></div>
+                    </div>
+                </div>
+                <form id="form">
+                    <input class="field" id="name" placeholder="Your name" required>
+                    <input class="field" id="email" type="email" placeholder="Your email" required>
+                    <input class="field" id="project" placeholder="What are we building?" required>
+                    <textarea class="field" id="msg" placeholder="Tell me about the idea..." required></textarea>
+                    <button class="btn primary" type="submit">Create email brief ↗</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="wrap">
+        <footer>
+            <span>© <b>BubbleCode Studio</b> · Built by Hope Tambeyi</span>
+            <span>Herbert Chitepo Avenue · Harare · Zimbabwe</span>
+        </footer>
+    </div>
+
+    <!-- Project Upload Modal -->
+    <div class="upload-modal" id="uploadModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeUploadModal()">×</button>
+
+            <div id="uploadFormView">
+                <h2>🚀 Start a Project</h2>
+                <p class="sub">Upload your project files and details. We'll review and get back to you within 24 hours.</p>
+
+                <form class="upload-form" id="uploadForm">
+                    <div class="form-group">
+                        <label>Project Title *</label>
+                        <input class="field" id="projectTitle" placeholder="e.g. Orbit Web" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Description *</label>
+                        <textarea class="field" id="projectDesc" placeholder="Tell us about your project..." required style="min-height:80px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="projectCategory">
+                            <option value="web">Web Experience</option>
+                            <option value="app">App Interface</option>
+                            <option value="ui-ux">UI / UX Design</option>
+                            <option value="creative">Creative Code</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Files (ZIP, PDF, Images, etc.)</label>
+                        <div class="drop-zone" id="dropZone">
+                            <span class="icon-big">📁</span>
+                            <p>Drag & drop your files here, or <span class="browse">browse</span></p>
+                            <p style="font-size:12px;margin-top:6px;color:var(--muted);">Max 50MB · Supports ZIP, PDF, PNG, JPG, MP4</p>
+                            <input type="file" id="fileInput" multiple accept=".zip,.pdf,.png,.jpg,.jpeg,.gif,.mp4,.mov,.webm">
+                        </div>
+                        <div class="file-preview" id="filePreview">
+                            <span class="file-icon">📄</span>
+                            <div class="file-info">
+                                <div class="name" id="fileName">file.zip</div>
+                                <div class="size" id="fileSize">2.4 MB</div>
+                            </div>
+                            <button class="remove-file" onclick="removeFile()">✕</button>
+                        </div>
+                    </div>
+
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+                        <div class="progress-text">
+                            <span id="progressLabel">Uploading...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-submit" type="submit" id="submitBtn">Submit Project ✨</button>
+                </form>
+            </div>
+
+            <div class="upload-success" id="uploadSuccess">
+                <div class="check">🎉</div>
+                <h3>Project Submitted!</h3>
+                <p>Your project has been uploaded successfully. We'll review it and get back to you within 24 hours.</p>
+                <br>
+                <button class="btn primary" onclick="closeUploadModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sparkle Container -->
+    <div class="sparkle-container" id="sparkleContainer"></div>
+
+    <div class="modal" id="modal">
+        <div class="modalbox">
+            <button class="close" onclick="closeM()">×</button>
+            <div class="kicker">BubbleCode Studio</div>
+            <h2 id="mt"></h2>
+            <p id="mx"></p><br>
+            <button class="btn accent" onclick="closeM();location.hash='contact'">Talk about it →</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // --- Mobile Menu ---
+        function toggleMenu() {
+            document.getElementById('links').classList.toggle('open');
+        }
+        document.querySelectorAll('#links a').forEach(a => a.onclick = () => document.getElementById('links').classList.remove(
+        'open'));
+
+        // --- Smooth Scrolling (internal links) ---
+        document.querySelectorAll('a[href^="#"]:not([target="_blank"])').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    history.pushState(null, null, targetId);
+                }
+            });
+        });
+
+        // --- Sparkle Sound & Burst ---
+        let audioCtx = null;
+
+        function playSparkleSound() {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new(window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                // Create a sparkling "ting" with harmonics
+                for (let i = 0; i < 5; i++) {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.frequency.value = 800 + i * 200 + Math.random() * 100;
+                    osc.type = 'sine';
+                    const vol = 0.03 + Math.random() * 0.03;
+                    gain.gain.setValueAtTime(vol, audioCtx.currentTime + i * 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1 + i * 0.02);
+                    osc.start(audioCtx.currentTime + i * 0.02);
+                    osc.stop(audioCtx.currentTime + 0.12 + i * 0.02);
+                }
+                // Add a soft chime
+                const osc2 = audioCtx.createOscillator();
+                const gain2 = audioCtx.createGain();
+                osc2.connect(gain2);
+                gain2.connect(audioCtx.destination);
+                osc2.frequency.value = 1200;
+                osc2.type = 'sine';
+                gain2.gain.setValueAtTime(0.02, audioCtx.currentTime);
+                gain2.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+                osc2.start(audioCtx.currentTime);
+                osc2.stop(audioCtx.currentTime + 0.3);
+            } catch (e) { /* silently fail */ }
+        }
+
+        function createSparkleBurst(x, y) {
+            const container = document.getElementById('sparkleContainer');
+            const colors = ['#8de0ff', '#ad91ff', '#ff8fab', '#fff', '#70e3ae'];
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 80 + Math.random() * 160;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 60;
+                sparkle.style.cssText = `
+                            left: ${x}px;
+                            top: ${y}px;
+                            --tx: ${tx}px;
+                            --ty: ${ty}px;
+                            background: radial-gradient(circle, #fff, ${colors[i % colors.length]});
+                            width: ${4 + Math.random() * 8}px;
+                            height: ${4 + Math.random() * 8}px;
+                            animation-duration: ${0.6 + Math.random() * 0.4}s;
+                            box-shadow: 0 0 ${10 + Math.random() * 20}px ${colors[i % colors.length]}66;
+                        `;
+                container.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1200);
+            }
+            playSparkleSound();
+        }
+
+        function triggerSparkles(event) {
+            const x = event.clientX || window.innerWidth / 2;
+            const y = event.clientY || window.innerHeight / 2;
+            createSparkleBurst(x, y);
+        }
+
+        // --- Upload Modal ---
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.add('show');
+            document.getElementById('uploadFormView').style.display = 'block';
+            document.getElementById('uploadSuccess').classList.remove('show');
+            document.getElementById('uploadForm').reset();
+            document.getElementById('filePreview').classList.remove('show');
+            document.getElementById('progressContainer').classList.remove('show');
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('submitBtn').disabled = false;
+            // Trigger sparkles
+            const rect = document.querySelector('.cta').getBoundingClientRect();
+            createSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+            playSparkleSound();
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('show');
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('uploadModal').addEventListener('click', function(e) {
+            if (e.target === this) closeUploadModal();
+        });
+
+        // --- File Upload Handling ---
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const filePreview = document.getElementById('filePreview');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        let selectedFiles = [];
+
+        // Drag & Drop events
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            if (e.dataTransfer.files.length) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length) {
+                handleFiles(fileInput.files);
+            }
+        });
+
+        function handleFiles(files) {
+            selectedFiles = Array.from(files);
+            if (selectedFiles.length > 0) {
+                const totalSize = selectedFiles.reduce((sum, f) => sum + f.size, 0);
+                const sizeStr = totalSize > 1024 * 1024 ?
+                    (totalSize / (1024 * 1024)).toFixed(1) + ' MB' :
+                    (totalSize / 1024).toFixed(0) + ' KB';
+                fileName.textContent = selectedFiles.length > 1 ?
+                    selectedFiles.length + ' files' :
+                    selectedFiles[0].name;
+                fileSize.textContent = sizeStr;
+                filePreview.classList.add('show');
+                // Sparkle on file add
+                triggerSparkles({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 - 100 });
+            }
+        }
+
+        function removeFile() {
+            selectedFiles = [];
+            fileInput.value = '';
+            filePreview.classList.remove('show');
+        }
+
+        // --- Form Submission with "Real" Upload ---
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('projectTitle').value.trim();
+            const desc = document.getElementById('projectDesc').value.trim();
+            if (!title || !desc) {
+                show('Please fill in all required fields.');
+                return;
+            }
+
+            // Disable button and show progress
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Uploading... ✨';
+
+            const progressContainer = document.getElementById('progressContainer');
+            const progressFill = document.getElementById('progressFill');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressLabel = document.getElementById('progressLabel');
+
+            progressContainer.classList.add('show');
+            progressFill.style.width = '0%';
+            progressPercent.textContent = '0%';
+
+            // Simulate upload with sparkles at each stage
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 6 + 2;
+                if (progress > 100) progress = 100;
+                progressFill.style.width = progress + '%';
+                progressPercent.textContent = Math.round(progress) + '%';
+
+                if (progress > 30 && progress < 40) {
+                    progressLabel.textContent = '✨ Packaging files...';
+                } else if (progress > 60 && progress < 70) {
+                    progressLabel.textContent = '🚀 Uploading to server...';
+                    triggerSparkles({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
+                } else if (progress > 85) {
+                    progressLabel.textContent = '🌟 Finalizing...';
+                }
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    progressLabel.textContent = '✅ Done!';
+                    // Success!
+                    setTimeout(() => {
+                        document.getElementById('uploadFormView').style.display = 'none';
+                        document.getElementById('uploadSuccess').classList.add('show');
+                        // Big sparkle celebration
+                        for (let i = 0; i < 5; i++) {
+                            setTimeout(() => {
+                                triggerSparkles({
+                                    clientX: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+                                    clientY: window.innerHeight / 2 + (Math.random() - 0.5) * 100
+                                });
+                            }, i * 200);
+                        }
+                        submitBtn.textContent = '✨ Submitted!';
+                        submitBtn.disabled = false;
+                    }, 400);
+                }
+            }, 120);
+        });
+
+        // --- Modal controls (for project concept popups) ---
+        function openM(t, x) {
+            mt.textContent = t;
+            mx.textContent = x;
+            modal.classList.add('show');
+        }
+
+        function closeM() {
+            modal.classList.remove('show');
+        }
+        modal.onclick = e => { if (e.target === modal) closeM(); };
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeM(); });
+
+        // --- Contact form ---
+        form.onsubmit = e => {
+            e.preventDefault();
+            let s = encodeURIComponent('BubbleCode Studio Project — ' + project.value),
+                b = encodeURIComponent('Hello Hope,\n\nName: ' + name.value + '\nEmail: ' + email.value + '\nProject: ' +
+                    project.value + '\n\nDetails:\n' + msg.value);
+            location.href = 'mailto:tambeyihope@gmail.com?subject=' + s + '&body=' + b;
+            show('Opening email…');
+        };
+
+        function show(t) {
+            toast.textContent = t;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // --- Scroll Reveal ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Add sparkle on "Start a Project" clicks anywhere in the nav ---
+        document.querySelectorAll('.cta').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                createSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                playSparkleSound();
+            });
+        });
+
+        // --- Also trigger sparkles on hover over project cards ---
+        document.querySelectorAll('.project').forEach(card => {
+            card.addEventListener('mouseenter', function(e) {
+                const rect = this.getBoundingClientRect();
+                createSparkleBurst(rect.left + rect.width / 2, rect.top + 20);
+            });
+        });
+
+        console.log('✨ BubbleCode Studio — Start a Project with sparkles!');
+        console.log('🌌 Orbit Web linked — explore the cosmic motion experience.');
+    </script>
+
+</body>
+</html>

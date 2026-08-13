@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TutuView — BubbleCode Studio</title>
+    <meta name="description" content="TutuView is a pocket ballet studio app built with React Native and TensorFlow.js. Explore the elegant design and development process.">
+    <meta name="keywords" content="TutuView, App, Ballet, React Native, VSCode, Development, Hope Tambeyi, BubbleCode">
+    <meta name="author" content="Hope Tambeyi">
+    <link rel="canonical" href="https://bubblecode.studio/tutuview">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fcf6f9;
+            --card: #ffffffcc;
+            --line: #ffffffaa;
+            --txt: #2d2a3e;
+            --muted: #6b6580;
+            --a: #ff8fab;
+            --b: #a78bfa;
+            --glow: rgba(255, 143, 171, 0.25);
+            --shadow: 0 20px 60px rgba(45, 42, 62, 0.08);
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', system-ui, sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: var(--bg);
+            color: var(--txt);
+            font: 15px var(--font-sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: default;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .wrap {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* --- Animated Background (Floating Bubbles) --- */
+        .bg-bubbles {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -80px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(167, 139, 250, 0.15));
+            border-radius: 50%;
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.3);
+            animation: rise linear infinite;
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .bubble:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-duration: 12s; animation-delay: 0s; }
+        .bubble:nth-child(2) { width: 20px; height: 20px; left: 25%; animation-duration: 8s; animation-delay: 2s; }
+        .bubble:nth-child(3) { width: 60px; height: 60px; left: 40%; animation-duration: 15s; animation-delay: 4s; }
+        .bubble:nth-child(4) { width: 30px; height: 30px; left: 55%; animation-duration: 10s; animation-delay: 1s; }
+        .bubble:nth-child(5) { width: 15px; height: 15px; left: 70%; animation-duration: 7s; animation-delay: 3s; }
+        .bubble:nth-child(6) { width: 80px; height: 80px; left: 85%; animation-duration: 18s; animation-delay: 0.5s; }
+        .bubble:nth-child(7) { width: 25px; height: 25px; left: 5%; animation-duration: 9s; animation-delay: 5s; }
+        .bubble:nth-child(8) { width: 50px; height: 50px; left: 60%; animation-duration: 14s; animation-delay: 2.5s; }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-110vh) scale(1.1) rotate(720deg); opacity: 0; }
+        }
+
+        /* --- Glassmorphism --- */
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .glass:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 80px rgba(45, 42, 62, 0.12), 0 0 0 1px var(--a);
+        }
+
+        /* --- Sound Controls --- */
+        .sound-toggle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 99;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: none;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: 0.3s ease;
+            color: var(--txt);
+            display: grid;
+            place-items: center;
+        }
+        .sound-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 2px var(--a), var(--shadow);
+        }
+
+        /* --- Navigation --- */
+        .browser {
+            max-width: 1260px;
+            margin: 22px auto 0;
+            border-radius: 30px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: var(--shadow);
+        }
+        .bar {
+            height: 52px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 20px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+        .url {
+            margin: auto;
+            width: min(550px, 60%);
+            text-align: center;
+            color: #6b6580;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            padding: 8px;
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.4);
+        }
+        nav {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 18px;
+        }
+        .logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--a), var(--b));
+            color: #fff;
+            font-weight: 900;
+            transition: 0.3s ease;
+        }
+        .logo:hover {
+            transform: rotate(-8deg) scale(1.05);
+        }
+        .links {
+            display: flex;
+            gap: 5px;
+        }
+        .links a,
+        .menu {
+            padding: 10px 13px;
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: 600;
+        }
+        .links a:hover,
+        .menu:hover {
+            background: rgba(255, 143, 171, 0.1);
+            color: var(--txt);
+        }
+        .cta {
+            background: linear-gradient(135deg, var(--a), var(--b)) !important;
+            color: #fff !important;
+            font-weight: 800;
+        }
+        .cta:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 20px var(--glow);
+        }
+        .menu {
+            display: none;
+            font-size: 22px;
+        }
+
+        /* --- Hero / TutuView Showcase --- */
+        .hero {
+            padding: 60px 45px 55px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+        .eyebrow,
+        .kicker {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--a);
+            font-weight: 800;
+        }
+        .hero h1 {
+            font-size: clamp(48px, 6vw, 72px);
+            line-height: 1;
+            letter-spacing: -3px;
+            margin: 17px 0;
+            font-family: var(--font-serif);
+        }
+        .hero h1 .grad {
+            background: linear-gradient(135deg, var(--a), var(--b));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            max-width: 480px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.75;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        .btn {
+            display: inline-block;
+            border-radius: 14px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--txt);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+            border-color: var(--a);
+        }
+        .primary {
+            background: var(--txt);
+            color: #fff;
+            border: none;
+        }
+        .primary:hover {
+            background: #1f1c2e;
+        }
+        .accent {
+            background: linear-gradient(135deg, var(--a), var(--b));
+            color: #fff;
+            border: none;
+        }
+        .accent:hover {
+            box-shadow: 0 12px 30px var(--glow);
+        }
+
+        /* Phone Mockup with Left Nav */
+        .phone-mockup {
+            perspective: 800px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .phone {
+            width: 300px;
+            height: 580px;
+            background: #1f1c2e;
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 40px 80px rgba(45, 42, 62, 0.25), inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+            transition: transform 0.1s ease;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            position: relative;
+        }
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 32px;
+            background: linear-gradient(145deg, #fdf2f8, #fae8ff);
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            position: relative;
+        }
+        /* Left Navigation Sidebar */
+        .phone-nav {
+            width: 56px;
+            background: rgba(45, 42, 62, 0.04);
+            backdrop-filter: blur(4px);
+            border-right: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 0;
+            gap: 24px;
+        }
+        .phone-nav span {
+            font-size: 20px;
+            opacity: 0.4;
+            transition: 0.3s;
+            cursor: default;
+        }
+        .phone-nav span.active {
+            opacity: 1;
+            color: var(--a);
+        }
+        .phone-nav span:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+        /* Main Content Area */
+        .phone-content {
+            flex: 1;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+        }
+        .phone-content .status-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+        .phone-content .app-header {
+            margin-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .phone-content .app-header h2 {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            color: var(--txt);
+        }
+        .phone-content .app-header .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--a), var(--b));
+        }
+        .phone-content .lesson-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 18px;
+            padding: 14px;
+            margin-top: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .phone-content .lesson-card .play-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--txt);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .phone-content .progress-ring {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .phone-content .progress-ring .ring {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 4px solid var(--a);
+            border-right-color: transparent;
+            transform: rotate(45deg);
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+        .head {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .head h2 {
+            font-size: 42px;
+            font-family: var(--font-serif);
+            letter-spacing: -2px;
+            margin: 8px 0;
+        }
+        .head .desc {
+            color: var(--muted);
+            max-width: 540px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        /* Features */
+        .features {
+            grid-template-columns: repeat(4, 1fr);
+        }
+        .feature-card {
+            padding: 28px 20px;
+            border-radius: 24px;
+            text-align: center;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--line);
+            transition: 0.4s ease;
+            box-shadow: var(--shadow);
+        }
+        .feature-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--b);
+            box-shadow: 0 30px 60px rgba(167, 139, 250, 0.15);
+        }
+        .feature-card .icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .feature-card p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Process (VSCode) */
+        .process-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .process-step {
+            padding: 30px;
+            border-radius: 24px;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--line);
+            transition: 0.4s ease;
+            box-shadow: var(--shadow);
+        }
+        .process-step:hover {
+            transform: translateY(-8px);
+            border-color: var(--a);
+        }
+        .process-step .step-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--a), var(--b));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: var(--font-serif);
+            line-height: 1;
+        }
+        .process-step h3 {
+            margin: 12px 0 8px;
+            font-size: 20px;
+        }
+        .process-step p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .process-step .tech-tag {
+            display: inline-block;
+            background: rgba(167, 139, 250, 0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--b);
+            margin-top: 12px;
+        }
+
+        /* Dev Story (VSCode) */
+        .dev-story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--line);
+            border-radius: 32px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+        }
+        .dev-story .code-block {
+            background: #1f1c2e;
+            color: #e4e4e7;
+            padding: 24px;
+            border-radius: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+        .dev-story .code-block .comment {
+            color: #a78bfa;
+        }
+        .dev-story .code-block .string {
+            color: #ff8fab;
+        }
+        .dev-story .code-block .keyword {
+            color: #60a5fa;
+        }
+
+        /* --- About & Contact --- */
+        .about-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .box {
+            padding: 30px;
+            border-radius: 24px;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            transition: 0.3s ease;
+        }
+        .box:hover {
+            border-color: var(--b);
+        }
+        .box h3 {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            margin: 8px 0 12px;
+        }
+        .box p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .contact-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-item {
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--line);
+            transition: 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .contact-item:hover {
+            background: var(--card);
+            transform: translateX(8px);
+            border-color: var(--a);
+        }
+        .field {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            color: var(--txt);
+            outline: none;
+            margin-bottom: 12px;
+            font: 15px var(--font-sans);
+            transition: 0.3s ease;
+        }
+        .field:focus {
+            border-color: var(--a);
+            box-shadow: 0 0 0 4px var(--glow);
+            background: rgba(255, 255, 255, 0.8);
+        }
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        footer {
+            padding: 28px 0 40px;
+            color: var(--muted);
+            font-size: 13px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            right: 24px;
+            background: var(--card);
+            backdrop-filter: blur(8px);
+            padding: 12px 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--line);
+            display: none;
+            font-weight: 600;
+            z-index: 100;
+        }
+
+        /* --- Responsive --- */
+        @media(max-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero p {
+                margin: 0 auto;
+            }
+            .actions {
+                justify-content: center;
+            }
+            .features {
+                grid-template-columns: 1fr 1fr;
+            }
+            .process-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .dev-story {
+                grid-template-columns: 1fr;
+                padding: 30px;
+            }
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .links {
+                display: none;
+            }
+            .links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 72px;
+                left: 15px;
+                right: 15px;
+                background: var(--card);
+                backdrop-filter: blur(20px);
+                padding: 16px;
+                border-radius: 20px;
+                border: 1px solid var(--line);
+                z-index: 10;
+            }
+            .menu {
+                display: block;
+            }
+            .phone {
+                width: 260px;
+                height: 500px;
+            }
+            .phone-nav {
+                width: 44px;
+                padding: 12px 0;
+                gap: 18px;
+            }
+            .phone-nav span {
+                font-size: 16px;
+            }
+            .phone-content .app-header h2 {
+                font-size: 18px;
+            }
+        }
+        @media(max-width: 560px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+            .phone {
+                width: 200px;
+                height: 420px;
+                padding: 8px;
+            }
+            .phone-nav {
+                width: 36px;
+                padding: 8px 0;
+                gap: 12px;
+            }
+            .phone-nav span {
+                font-size: 14px;
+            }
+            .phone-content .app-header h2 {
+                font-size: 16px;
+            }
+            .phone-content .lesson-card .play-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-d1 {
+            transition-delay: 0.05s;
+        }
+        .reveal-d2 {
+            transition-delay: 0.10s;
+        }
+        .reveal-d3 {
+            transition-delay: 0.15s;
+        }
+        .reveal-d4 {
+            transition-delay: 0.20s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Bubbles -->
+    <div class="bg-bubbles">
+        <div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div>
+        <div class="bubble"></div><div class="bubble"></div>
+    </div>
+
+    <!-- Sound Toggle (Ambient + SFX) -->
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle Sound">🔊</button>
+
+    <div class="browser">
+        <!-- Navigation Bar -->
+        <div class="bar">
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+            <div class="url">bubblecode.studio/tutuview</div>
+        </div>
+        <nav>
+            <a class="brand" href="#home">
+                <span class="logo">🩰</span>BubbleCode
+            </a>
+            <div class="links" id="links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#process">Process</a>
+                <a href="#about">About</a>
+                <a class="cta" href="#contact">Contact</a>
+            </div>
+            <button class="menu" onclick="toggleMenu()">☰</button>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="reveal visible">
+                <div class="eyebrow">✦ Interactive Dance App</div>
+                <h1>TutuView <br><span class="grad">Pocket Ballet Studio</span></h1>
+                <p>Experience the elegance of ballet through interactive 3D lessons, AI pose correction, and a supportive community — all in the palm of your hand.</p>
+                <div class="actions">
+                    <a class="btn primary" href="#features">Explore App ✨</a>
+                    <a class="btn accent" href="#process">How I Built It</a>
+                </div>
+            </div>
+            <div class="phone-mockup reveal visible" id="phoneTilt">
+                <div class="phone" id="phone">
+                    <div class="phone-screen">
+                        <!-- Left Navigation -->
+                        <div class="phone-nav">
+                            <span class="active">🏠</span>
+                            <span>🔍</span>
+                            <span>❤️</span>
+                            <span>👤</span>
+                        </div>
+                        <!-- Main Content -->
+                        <div class="phone-content">
+                            <div class="status-bar">
+                                <span>9:41</span>
+                                <span>📶 🔋</span>
+                            </div>
+                            <div class="app-header">
+                                <h2>🩰 TutuView</h2>
+                                <div class="avatar"></div>
+                            </div>
+                            <div class="lesson-card">
+                                <div class="play-btn">▶</div>
+                                <div style="font-weight:600;font-size:16px;">Grand Jeté</div>
+                                <div style="font-size:12px;color:var(--muted);">Intermediate · 12 min</div>
+                            </div>
+                            <div class="progress-ring">
+                                <div class="ring"></div>
+                                <div style="flex:1;">
+                                    <div style="font-size:13px;font-weight:600;">Today's Progress</div>
+                                    <div style="font-size:12px;color:var(--muted);">3 of 5 lessons complete</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="kicker">✨ What makes TutuView magical</div>
+                <h2>Designed for dancers,<br>powered by AI.</h2>
+                <p class="desc">From real-time feedback to curated playlists, TutuView brings the grace of ballet to your daily routine.</p>
+            </div>
+            <div class="grid features">
+                <div class="feature-card reveal reveal-d1">
+                    <span class="icon">🩰</span>
+                    <h3>Interactive 3D Lessons</h3>
+                    <p>Learn with a 3D avatar that demonstrates every plié, tendu, and pirouette from any angle.</p>
+                </div>
+                <div class="feature-card reveal reveal-d2">
+                    <span class="icon">🧠</span>
+                    <h3>AI Pose Correction</h3>
+                    <p>Get real-time feedback on your form using your device's camera, powered by TensorFlow.js.</p>
+                </div>
+                <div class="feature-card reveal reveal-d3">
+                    <span class="icon">📈</span>
+                    <h3>Progress & Goals</h3>
+                    <p>Track your flexibility, strength, and technique improvements with beautiful analytics.</p>
+                </div>
+                <div class="feature-card reveal reveal-d4">
+                    <span class="icon">🎵</span>
+                    <h3>Curated Playlists</h3>
+                    <p>Dance to the perfect rhythm with professionally curated playlists for every practice session.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section (VSCode) -->
+    <section id="process">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="kicker">⚡ The Development Process</div>
+                <h2>Built with <span style="background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;">VSCode</span> & modern tools.</h2>
+                <p class="desc">From wireframe to deployment, here's how I crafted the TutuView app using my favorite tech stack.</p>
+            </div>
+            <div class="grid process-grid">
+                <div class="process-step reveal reveal-d1">
+                    <div class="step-number">01</div>
+                    <h3>Ideation & Design</h3>
+                    <p>Started with Figma to sketch out the user journey, wireframes, and the elegant ballet-inspired UI.</p>
+                    <span class="tech-tag">Figma</span>
+                </div>
+                <div class="process-step reveal reveal-d2">
+                    <div class="step-number">02</div>
+                    <h3>Code & Architecture</h3>
+                    <p>Set up the React Native project in VSCode, structured the components, and connected Firebase.</p>
+                    <span class="tech-tag">React Native</span>
+                    <span class="tech-tag">Firebase</span>
+                </div>
+                <div class="process-step reveal reveal-d3">
+                    <div class="step-number">03</div>
+                    <h3>AI Integration</h3>
+                    <p>Integrated TensorFlow.js for pose detection, enabling real-time feedback directly on the device.</p>
+                    <span class="tech-tag">TensorFlow.js</span>
+                    <span class="tech-tag">Node.js</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dev Story / VSCode Highlight -->
+    <section>
+        <div class="wrap">
+            <div class="dev-story reveal">
+                <div>
+                    <div class="kicker">🖥️ Under the Hood</div>
+                    <h3 style="font-family:var(--font-serif);font-size:32px;margin:12px 0;">How I built it with VSCode</h3>
+                    <p style="color:var(--muted);line-height:1.8;margin-bottom:16px;">
+                        I used Visual Studio Code as my primary IDE. The combination of <strong style="color:var(--txt);">ES7+ React/Redux/React-Native snippets</strong>, <strong style="color:var(--txt);">Prettier</strong>, and <strong style="color:var(--txt);">GitLens</strong> supercharged my productivity.
+                    </p>
+                    <p style="color:var(--muted);line-height:1.8;">
+                        The real magic happened when I integrated the <strong style="color:var(--txt);">Live Share</strong> extension for pair programming and used the integrated terminal for running the Metro bundler and testing the app on an emulator.
+                    </p>
+                </div>
+                <div class="code-block">
+                    <pre style="margin:0;font-family:inherit;"> <span class="comment">// App.js — Core structure</span>
+                        <span class="keyword">import</span> React, { useState } <span class="keyword">from</span> <span class="string">'react'</span>;
+                        <span class="keyword">import</span> { NavigationContainer } <span class="keyword">from</span> <span class="string">'@react-navigation/native'</span>;
+                        <span class="keyword">import</span> { createStackNavigator } <span class="keyword">from</span> <span class="string">'@react-navigation/stack'</span>;
+
+                        <span class="keyword">const</span> Stack = createStackNavigator();
+
+                        <span class="keyword">function</span> App() {
+                        <span class="keyword">return</span> (
+                        &lt;NavigationContainer&gt;
+                        &lt;Stack.Navigator screenOptions={{ headerShown: <span class="keyword">false</span> }}&gt;
+                        &lt;Stack.Screen name=<span class="string">"Home"</span> component={HomeScreen} /&gt;
+                        &lt;Stack.Screen name=<span class="string">"Lesson"</span> component={LessonScreen} /&gt;
+                        &lt;/Stack.Navigator&gt;
+                        &lt;/NavigationContainer&gt;
+                        );
+                        }
+
+                        <span class="keyword">export default</span> App;
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="wrap">
+            <div class="grid about-grid">
+                <div class="box reveal">
+                    <div class="kicker">👤 The Developer</div>
+                    <h3>Hope Tambeyi</h3>
+                    <p>Hope is a solo developer who loves crafting elegant digital experiences. With a background in design and a passion for movement, building TutuView was a dream project that combined art and code.</p>
+                    <p style="margin-top:12px;">"I wanted to make ballet accessible to everyone, using the power of AI and beautiful interfaces."</p>
+                </div>
+                <div class="box reveal">
+                    <div class="kicker">🩰 TutuView's Philosophy</div>
+                    <h3>Grace meets technology.</h3>
+                    <p>TutuView is built on the belief that technology can be poetic. Every swipe, every tap, every animation is designed to feel as fluid as a ballet performance.</p>
+                    <p style="margin-top:12px;">The app is a testament to how modern tools like React Native and TensorFlow.js can create deeply human experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="wrap">
+            <div class="head reveal">
+                <div class="kicker">📬 Let's Connect</div>
+                <h2>Have a project in mind?</h2>
+                <p class="desc">I'm always open to collaborating on creative, tech-driven projects. Reach out and let's make something beautiful.</p>
+            </div>
+            <div class="contact-grid reveal">
+                <div>
+                    <div class="contact-item">📧 <div><small>Email</small><br><b>tambeyihope@gmail.com</b></div></div>
+                    <div class="contact-item">📱 <div><small>WhatsApp</small><br><b>+263 078 664 1278</b></div></div>
+                    <div class="contact-item">📍 <div><small>Studio</small><br><b>Harare, Zimbabwe</b></div></div>
+                </div>
+                <form id="form">
+                    <input class="field" id="name" placeholder="Your name" required>
+                    <input class="field" id="email" type="email" placeholder="Your email" required>
+                    <input class="field" id="project" placeholder="Project idea" required>
+                    <textarea class="field" id="msg" placeholder="Tell me more..." required></textarea>
+                    <button class="btn primary" type="submit" style="width:100%;justify-content:center;">Send Message 💌</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="wrap">
+        <footer>
+            <span>© <b>BubbleCode Studio</b> · Built with 💖 & ☕ by Hope Tambeyi</span>
+            <span>🩰 TutuView App · 2026</span>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">✨ Opening email...</div>
+
+    <script>
+        // --- Mobile Menu ---
+        function toggleMenu() {
+            document.getElementById('links').classList.toggle('open');
+        }
+        document.querySelectorAll('#links a').forEach(a => a.onclick = () => document.getElementById('links').classList.remove('open'));
+
+        // --- Smooth Scrolling ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    history.pushState(null, null, targetId);
+                }
+            });
+        });
+
+        // --- Ambient Music (PS4-style drone pad) ---
+        let ambientCtx = null;
+        let ambientGain = null;
+        let ambientOscs = [];
+        let ambientPlaying = false;
+        let ambientMuted = false;
+
+        function startAmbient() {
+            if (ambientPlaying) return;
+            try {
+                if (!ambientCtx) {
+                    ambientCtx = new(window.AudioContext || window.webkitAudioContext)();
+                }
+                if (ambientCtx.state === 'suspended') {
+                    ambientCtx.resume();
+                }
+                // Gain node for volume control
+                ambientGain = ambientCtx.createGain();
+                ambientGain.gain.setValueAtTime(0.06, ambientCtx.currentTime);
+                ambientGain.connect(ambientCtx.destination);
+
+                // Create a pad with 3 oscillators detuned
+                const freqs = [220, 330, 440]; // A3, E4, A4
+                const detuneAmt = 2;
+                for (let i = 0; i < 3; i++) {
+                    const osc = ambientCtx.createOscillator();
+                    osc.type = 'sawtooth'; // rich harmonics
+                    osc.frequency.value = freqs[i] + (i - 1) * detuneAmt;
+                    osc.detune.value = (i - 1) * 5; // slight detune
+                    const gain = ambientCtx.createGain();
+                    gain.gain.setValueAtTime(0.15, ambientCtx.currentTime);
+                    osc.connect(gain);
+                    gain.connect(ambientGain);
+                    osc.start(ambientCtx.currentTime);
+                    osc.loop = true;
+                    // We'll keep them running indefinitely
+                    ambientOscs.push(osc);
+                }
+                // Add a low drone
+                const drone = ambientCtx.createOscillator();
+                drone.type = 'sine';
+                drone.frequency.value = 110;
+                const droneGain = ambientCtx.createGain();
+                droneGain.gain.setValueAtTime(0.08, ambientCtx.currentTime);
+                drone.connect(droneGain);
+                droneGain.connect(ambientGain);
+                drone.start(ambientCtx.currentTime);
+                ambientOscs.push(drone);
+
+                ambientPlaying = true;
+            } catch (e) { /* silently fail */ }
+        }
+
+        function stopAmbient() {
+            if (!ambientPlaying) return;
+            try {
+                ambientOscs.forEach(osc => {
+                    try { osc.stop(); } catch (e) {}
+                });
+                ambientOscs = [];
+                if (ambientGain) {
+                    ambientGain.disconnect();
+                    ambientGain = null;
+                }
+                ambientPlaying = false;
+            } catch (e) { /* silently fail */ }
+        }
+
+        function toggleAmbient() {
+            if (ambientMuted) {
+                // Unmute: start or resume
+                ambientMuted = false;
+                if (!ambientPlaying) {
+                    startAmbient();
+                } else {
+                    // Resume by reconnecting gain
+                    if (ambientGain) {
+                        ambientGain.gain.setValueAtTime(0.06, ambientCtx.currentTime);
+                    }
+                }
+            } else {
+                // Mute: fade out and stop
+                ambientMuted = true;
+                if (ambientGain) {
+                    ambientGain.gain.linearRampToValueAtTime(0, ambientCtx.currentTime + 0.5);
+                    setTimeout(() => {
+                        if (ambientMuted) stopAmbient();
+                    }, 500);
+                } else {
+                    stopAmbient();
+                }
+            }
+        }
+
+        // Start ambient on first user interaction (click/tap)
+        document.addEventListener('click', () => {
+            if (!ambientPlaying && !ambientMuted) {
+                startAmbient();
+            }
+        }, { once: true });
+
+        // Also start on touch
+        document.addEventListener('touchstart', () => {
+            if (!ambientPlaying && !ambientMuted) {
+                startAmbient();
+            }
+        }, { once: true });
+
+        // --- Sound Effects (Bubble bloop) ---
+        let sfxCtx = null;
+        let sfxMuted = false;
+
+        function playBubble() {
+            if (sfxMuted) return;
+            try {
+                if (!sfxCtx) {
+                    sfxCtx = new(window.AudioContext || window.webkitAudioContext)();
+                }
+                if (sfxCtx.state === 'suspended') {
+                    sfxCtx.resume();
+                }
+                const osc = sfxCtx.createOscillator();
+                const gain = sfxCtx.createGain();
+                osc.connect(gain);
+                gain.connect(sfxCtx.destination);
+                osc.frequency.value = 600 + Math.random() * 500;
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(0.04, sfxCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + 0.1);
+                osc.start(sfxCtx.currentTime);
+                osc.stop(sfxCtx.currentTime + 0.1);
+            } catch (e) { /* silently fail */ }
+        }
+
+        let soundTimeout;
+        document.addEventListener('click', () => {
+            clearTimeout(soundTimeout);
+            soundTimeout = setTimeout(playBubble, 50);
+        });
+        document.querySelectorAll('.btn, .feature-card, .process-step, .box, .contact-item').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                clearTimeout(soundTimeout);
+                soundTimeout = setTimeout(playBubble, 80);
+            });
+        });
+
+        // --- Combined Sound Toggle ---
+        document.getElementById('soundToggle').addEventListener('click', function() {
+            // Toggle ambient and sfx together
+            const isMuted = this.textContent === '🔇';
+            if (isMuted) {
+                // Unmute
+                sfxMuted = false;
+                ambientMuted = false;
+                if (!ambientPlaying) {
+                    startAmbient();
+                } else {
+                    if (ambientGain) {
+                        ambientGain.gain.setValueAtTime(0.06, ambientCtx.currentTime);
+                    }
+                }
+                this.textContent = '🔊';
+            } else {
+                // Mute
+                sfxMuted = true;
+                ambientMuted = true;
+                if (ambientGain) {
+                    ambientGain.gain.linearRampToValueAtTime(0, ambientCtx.currentTime + 0.5);
+                    setTimeout(() => {
+                        if (ambientMuted) stopAmbient();
+                    }, 500);
+                } else {
+                    stopAmbient();
+                }
+                this.textContent = '🔇';
+            }
+            playBubble(); // feedback
+        });
+
+        // --- 3D Tilt Effect for Phone ---
+        const phone = document.getElementById('phone');
+        const phoneWrap = document.getElementById('phoneTilt');
+
+        phoneWrap.addEventListener('mousemove', (e) => {
+            const rect = phoneWrap.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotX = ((y - centerY) / centerY) * -12;
+            const rotY = ((x - centerX) / centerX) * 12;
+            phone.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
+        });
+
+        phoneWrap.addEventListener('mouseleave', () => {
+            phone.style.transform = `perspective(800px) rotateX(0deg) rotateY(0deg) scale(1)`;
+        });
+
+        // --- Scroll Reveal ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- Contact Form ---
+        document.getElementById('form').onsubmit = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const project = document.getElementById('project').value;
+            const msg = document.getElementById('msg').value;
+            const subject = encodeURIComponent('TutuView App Project Inquiry — ' + project);
+            const body = encodeURIComponent('Hello Hope,\n\nName: ' + name + '\nEmail: ' + email + '\nProject: ' + project +
+                '\n\nDetails:\n' + msg);
+            window.location.href = 'mailto:tambeyihope@gmail.com?subject=' + subject + '&body=' + body;
+            const toast = document.getElementById('toast');
+            toast.textContent = '✨ Opening email...';
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3000);
+            playBubble();
+        };
+    </script>
+
+</body>
+</html>
